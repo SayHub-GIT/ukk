@@ -1,0 +1,10 @@
+import pkg from 'mysql2/promise';
+const mysql = pkg;
+const c = await mysql.createConnection({host:'localhost',user:'root',password:'',database:'hotel'});
+const [ro] = await c.query('SHOW COLUMNS FROM restaurant_orders');
+console.log('=== restaurant_orders ===');
+ro.forEach(col => console.log(col.Field, col.Type, col.Null, col.Default));
+const [pm] = await c.query('SHOW COLUMNS FROM payments');
+console.log('=== payments ===');
+pm.forEach(col => console.log(col.Field, col.Type, col.Null, col.Default));
+await c.end();

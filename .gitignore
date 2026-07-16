@@ -1,0 +1,8 @@
+# Mengabaikan semua file .env di folder mana pun
+.env
+.env.local
+.env.development
+.env.production
+
+# Mengabaikan folder node_modules jika ada
+node_modules/
