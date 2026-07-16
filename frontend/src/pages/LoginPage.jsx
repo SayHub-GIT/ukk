@@ -26,7 +26,7 @@ export default function LoginPage() {
       setCaptchaQuestion(data.question);
       setCaptcha("");
       setCaptchaError("");
-    } catch (error) {
+    } catch {
       setCaptchaQuestion("Unable to load captcha.");
     }
   };
@@ -36,6 +36,13 @@ export default function LoginPage() {
     setMessage("");
     setCaptchaError("");
     setSubmitting(true);
+
+    // Check if online before submitting
+    if (!navigator.onLine) {
+      setMessage("Tidak ada koneksi internet.");
+      setSubmitting(false);
+      return;
+    }
 
     try {
       await login({ ...form, captcha_answer: captcha });

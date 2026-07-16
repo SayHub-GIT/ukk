@@ -35,7 +35,11 @@ export default function ManagerDashboardPage() {
       setRooms(roomRes.data || []);
       setRestaurantOrders(orderRes.data || []);
     } catch (err) {
-      setError(err.response?.data?.message || "Gagal memuat data dashboard.");
+      if (!navigator.onLine) {
+        setError("Tidak dapat mengambil data server. Hubungkan kembali ke server.");
+      } else {
+        setError(err.response?.data?.message || "Gagal memuat data dashboard.");
+      }
     } finally {
       setLoading(false);
     }

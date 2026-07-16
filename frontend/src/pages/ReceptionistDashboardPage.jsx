@@ -56,6 +56,16 @@ export default function ReceptionistDashboardPage() {
         occupiedRoom,
       });
     } catch (err) {
+      if (!navigator.onLine) {
+        // Set offline mode - show placeholder values
+        setStats({
+          arrivalToday: 0,
+          checkedIn: 0,
+          checkedOutToday: 0,
+          availableRoom: 0,
+          occupiedRoom: 0,
+        });
+      }
       console.error("Failed to load stats:", err);
     } finally {
       setLoading(false);

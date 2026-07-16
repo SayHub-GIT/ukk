@@ -35,6 +35,14 @@ export default function RegisterPage() {
     setCaptchaError("");
     setSubmitting(true);
 
+    // Check if online before submitting
+    if (!navigator.onLine) {
+      setTone("error");
+      setMessage("Tidak ada koneksi internet. Registrasi tidak dapat diproses.");
+      setSubmitting(false);
+      return;
+    }
+
     try {
       const result = await register({ ...form, captcha_answer: captcha });
       setTone("success");
@@ -65,7 +73,7 @@ export default function RegisterPage() {
       setCaptchaQuestion(data.question);
       setCaptcha("");
       setCaptchaError("");
-    } catch (error) {
+    } catch {
       setCaptchaQuestion("Unable to load captcha.");
     }
   };

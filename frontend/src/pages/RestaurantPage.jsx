@@ -55,6 +55,13 @@ export default function RestaurantPage() {
   };
 
   const handleBuyNow = async () => {
+    // Check if online before processing
+    if (!navigator.onLine) {
+      setTone("error");
+      setMessage("Checkout membutuhkan koneksi internet. Koneksi terputus.");
+      return;
+    }
+
     if (!isAuthenticated) {
       navigate("/login");
       return;

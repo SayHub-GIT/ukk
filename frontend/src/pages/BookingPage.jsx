@@ -62,6 +62,14 @@ export default function BookingPage() {
     setTone("info");
     setSubmitting(true);
 
+    // Check if online before submitting
+    if (!navigator.onLine) {
+      setTone("error");
+      setMessage("Fitur Booking membutuhkan koneksi internet.");
+      setSubmitting(false);
+      return;
+    }
+
     if (!form.check_in || !form.check_out) {
       setTone("error");
       setMessage("Please choose both check-in and check-out dates.");

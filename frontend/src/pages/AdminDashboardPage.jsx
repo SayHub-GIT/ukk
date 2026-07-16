@@ -31,7 +31,11 @@ export default function AdminDashboardPage() {
         setRooms(roomRes.data || []);
       })
       .catch((err) => {
-        setError(err.response?.data?.message || "Gagal memuat data dashboard.");
+        if (!navigator.onLine) {
+          setError("Tidak dapat mengambil data server. Mode offline.");
+        } else {
+          setError(err.response?.data?.message || "Gagal memuat data dashboard.");
+        }
       })
       .finally(() => setLoading(false));
   }, []);
